@@ -1,0 +1,1356 @@
+import React, { useState, useEffect } from 'react';
+
+const App = () => {
+  const [activePage, setActivePage] = useState('dashboard');
+  const [viewedQuotation, setViewedQuotation] = useState(null);
+  const [products, setProducts] = useState([
+    { id: 1, cod: '1', name: "ADESIVO IMPRESSO (BAÚ LISO)", category: "ADESIVO", unit: "M2", price: 130.00, description: "Adesivo AMS® Premium Polimérico, com impressão digital em alta resolução para aplicação sobre superfícies lisas ou corrugadas, envelopamento parcial ou total de veículos." },
+    { id: 2, cod: '2', name: "ADESIVO IMPRESSO (BAÚ CORRUGADO)", category: "ADESIVO", unit: "M2", price: 170.00, description: "Adesivo AMS® Premium Polimérico, com impressão digital em alta resolução para aplicação sobre superfícies lisas ou corrugadas, envelopamento parcial ou total de veículos." },
+    { id: 3, cod: '3', name: "ADESIVO COLORIDO (RECORTE)", category: "ADESIVO", unit: "M2", price: 244.44, description: "Adesivo AMS® Premium Polimérico, com impressão digital em alta resolução para aplicação sobre superfícies lisas ou corrugadas, envelopamento parcial ou total de veículos." },
+    { id: 4, cod: '4', name: "ADESIVO IMPRESSO (RECORTE)", category: "ADESIVO", unit: "M2", price: 166.67, description: "Adesivo vinil automotivo de cor sólida para recortes personalizados e envelopamento parcial ou total de veículos." },
+    { id: 5, cod: '5', name: "ADESIVO COLORIDO (ENVELOPAMENTO)", category: "ADESIVO", unit: "M2", price: 222.22, description: "Adesivo vinil automotivo de cor sólida para recortes personalizados e envelopamento parcial ou total de veículos." },
+    { id: 6, cod: '6', name: "ADESIVO IJ35_3M + LAMINAÇÃO", category: "ADESIVO", unit: "M2", price: 200.00, description: "Adesivo vinil automotivo com impressão digital + laminação com pelicula protetiva que oferece resistência a UV, abrasão e intempéries." },
+    { id: 7, cod: '7', name: "ADESIVO PERFURADO", category: "ADESIVO", unit: "M2", price: 46.67, description: "Adesivo com material microperfurado que permite visibilidade interna e comunicação externa, comum em vidros e janelas de frotas." },
+    { id: 8, cod: '8', name: "REMOÇÃO", category: "ADESIVO", unit: "M2", price: 44.44, description: "Serviços especializados de desmontagem ou remoção de materiais existente, adesivos, lonas e sistema Automidia." },
+    { id: 9, cod: '9', name: "LAMINAÇÃO P/ PLOTAGEM", category: "ADESIVO", unit: "M2", price: 90.00, description: "Vinil transparente para laminação, revestimentos que aumentam a durabilidade da impressão, oferecendo resistência a UV, abrasão e intempéries." },
+    { id: 10, cod: '10', name: "VERNIZ PROTETIVO", category: "ADESIVO", unit: "M2", price: 66.67, description: "Verniz protetivo a base d'água, revestimentos que aumentam a durabilidade da impressão, oferecendo resistência a UV, abrasão e intempéries." },
+    { id: 11, cod: '11', name: "INSTALAÇÃO ADESIVO", category: "ADESIVO", unit: "UN", price: 450.00, description: "Serviços especializados de instalação de adesivos personalizados e envelopamento parcial ou total de veículos." },
+    { id: 12, cod: '12', name: "PERFIL RANDON", category: "SIDER", unit: "UNID.", price: 194.44, description: "Componentes metálicos que compõem a estrutura de lonas Sider, garantindo vedação, sustentação e acabamento técnico." },
+    { id: 13, cod: '13', name: "PERFIL FACHINNI", category: "SIDER", unit: "UNID.", price: 205.56, description: "Componentes metálicos que compõem a estrutura de lonas Sider, garantindo vedação, sustentação e acabamento técnico." },
+    { id: 14, cod: '14', name: "VARÃO SIDER", category: "SIDER", unit: "UNID.", price: 139.00, description: "Componentes metálicos que compõem a estrutura de lonas Sider, garantindo vedação, sustentação e acabamento técnico." },
+    { id: 15, cod: '15', name: "BANDÔ TERMOPLÁSTICO", category: "SIDER", unit: "ML", price: 31.11, description: "Itens de fixação e movimentação das lonas, assegurando funcionalidade e tensionamento adequados." },
+    { id: 16, cod: '16', name: "BANDÔ BORRACHA", category: "SIDER", unit: "ML", price: 55.56, description: "Itens de fixação e movimentação das lonas, assegurando funcionalidade e tensionamento adequados." },
+    { id: 17, cod: '17', name: "FIVELA E RABICHO", category: "SIDER", unit: "UNID.", price: 23.33, description: "Itens de fixação e movimentação das lonas, assegurando funcionalidade e tensionamento adequados." },
+    { id: 18, cod: '18', name: "ROLDANAS", category: "SIDER", unit: "UNID.", price: 9.44, description: "Itens de fixação e movimentação das lonas, assegurando funcionalidade e tensionamento adequados." },
+    { id: 19, cod: '19', name: "FITA REFLETIVA", category: "SIDER", unit: "UNID.", price: 4.50, description: "Elemento de segurança veicular obrigatório, com alta refletividade para visibilidade noturna." },
+    { id: 20, cod: '20', name: "LONA SIDER", category: "SIDER", unit: "ML", price: 225.00, description: "Lona vinílica de alta densidade (900gr, 1000x1000, D12)." },
+    { id: 21, cod: '21', name: "LONA SIDER (SEM ACABAMENTO)", category: "SIDER", unit: "ML", price: 111.11, description: "Lona vinílica de alta densidade (900gr, 1000x1000, D12)." },
+    { id: 22, cod: '22', name: "LONA DE TETO", category: "SIDER", unit: "ML", price: 117.00, description: "Lona vinílica de alta densidade (900gr, 1000x1000, D12)." },
+    { id: 23, cod: '23', name: "LONA DE TETO INSTALADA", category: "SIDER", unit: "ML", price: 172.50, description: "Lona vinílica de alta densidade (900gr, 1000x1000, D12), já instalada." },
+    { id: 24, cod: '24', name: "INSTALAÇÃO LONA SIDER", category: "SIDER", unit: "PAR", price: 750.00, description: "Serviços especializados de montagem e desmontagem, substituição de lonas Sider." },
+    { id: 25, cod: '25', name: "IMPRESSÃO UV", category: "SIDER", unit: "M2", price: 66.67, description: "Impressão digital UV de alta durabilidade, aplicada em lonas Sider." },
+    { id: 26, cod: '26', name: "IMPRESSÃO UV / AUTOMIDIA", category: "AUTOMIDIA", unit: "M2", price: 30.00, description: "Impressão digital UV de alta durabilidade, aplicada em lonas Automidia." },
+    { id: 27, cod: '27', name: "AUTOMIDIA IMPLANTAÇÃO", category: "AUTOMIDIA", unit: "M2", price: 394.00, description: "Sistema modular em perfil de alumínio anodizado, Lona 440gr com impressão digital em UV, acabamento em PVC, alta resolução e durabilidade (Outdoor Itinerante)." },
+    { id: 28, cod: '28', name: "AUTOMIDIA LONA", category: "AUTOMIDIA", unit: "M2", price: 57.00, description: "Lona 440gr, com impressão digital em UV, acabamento em PVC, alta resolução e durabilidade." },
+    { id: 29, cod: '29', name: "INSTALAÇÃO AUTOMIDIA", category: "AUTOMIDIA", unit: "UNID.", price: 1350.00, description: "Serviços especializados de montagem e desmontagem para implantação e/ou troca de lonas, adesivos do sistema Automidia." },
+    { id: 30, cod: '30', name: "SEGURO / AUTOMIDIA", category: "AUTOMIDIA", unit: "UNID.", price: 2000.00, description: "Serviço de Garantia e segurança para cobertura contra danos durante durante o período de 12 meses (01 ano)." },
+    { id: 31, cod: '31', name: "PORTA LATERAL / LISA", category: "AUTOMIDIA", unit: "UNID.", price: 555.56, description: "Adesivo AMS® Premium Polimérico, com impressão digital em alta resolução para aplicação sobre superfícies lisas." },
+    { id: 32, cod: '32', name: "PORTA LATERAL / CORRUGADA", category: "AUTOMIDIA", unit: "UNID.", price: 1388.89, description: "Chapa de ACM + Adesivo AMS® Premium Polimérico, com Impressão digital em alta resolução, ideal para personalização de frotas." },
+    { id: 33, cod: '33', name: "PORTA LATERAL / ISOLAMENTO", category: "AUTOMIDIA", unit: "UNID.", price: 222.22, description: "Isolamento de Porta Lateral para compor uma única imagem no design." },
+    { id: 34, cod: '34', name: "PORTA TRASEIRA / LISA", category: "AUTOMIDIA", unit: "UNID.", price: 910.00, description: "Adesivo AMS® Premium Polimérico, com impressão digital em alta resolução para aplicação sobre superfícies lisas." },
+    { id: 35, cod: '35', name: "PORTA TRASEIRA / CORRUGADA", category: "AUTOMIDIA", unit: "UNID.", price: 1190.00, description: "Adesivo AMS® Premium Polimérico, com impressão digital em alta resolução para aplicação sobre superfícies corrugadas." },
+    { id: 36, cod: '36', name: "TESTEIRA / LISA", category: "AUTOMIDIA", unit: "UNID.", price: 1040.00, description: "Adesivo AMS® Premium Polimérico, com impressão digital em alta resolução para aplicação sobre superfícies lisas." },
+    { id: 37, cod: '37', name: "TESTEIRA / CORRUGADA", category: "AUTOMIDIA", unit: "UNID.", price: 1300.00, description: "Adesivo AMS® Premium Polimérico, com impressão digital em alta resolução para aplicação sobre superfícies corrugadas." },
+    { id: 38, cod: '38', name: "CHAPA ACM", category: "AUTOMIDIA", unit: "M2", price: 200.00, description: "Alumínio Composto: Material rígido, leve e resistente, amplamente usado em fachadas, testeiras, portas laterais e traseiras." },
+    { id: 39, cod: '39', name: "REPARO / INSTALAÇÃO", category: "SERVIÇOS", unit: "ML", price: 35.00, description: "Serviços especializados de montagem, substituição de lonas, adesivos e sistema Automidia." },
+    { id: 40, cod: '40', name: "REPARO CANTONEIRA", category: "SERVIÇOS", unit: "UNID.", price: 33.33, description: "Serviços de manutenção corretiva e preventiva de estruturas Automidia com elementos de acabamento." },
+    { id: 41, cod: '41', name: "REPARO PERFIL BASE", category: "SERVIÇOS", unit: "ML", price: 40.00, description: "Serviços de manutenção corretiva e preventiva de estruturas Automidia com elementos de acabamento." },
+    { id: 42, cod: '42', name: "REPARO PERFIL CONECTOR", category: "SERVIÇOS", unit: "ML", price: 40.00, description: "Serviços de manutenção corretiva e preventiva de estruturas Automidia com elementos de acabamento." },
+    { id: 43, cod: '43', name: "REPARO PERFIL DE ACABAMENTO", category: "SERVIÇOS", unit: "ML", price: 40.00, description: "Serviços de manutenção corretiva e preventiva de estruturas Automidia com elementos de acabamento." },
+    { id: 44, cod: '44', name: "REPARO PERFIS (3 PERFIL EM CONJUNTO)", category: "SERVIÇOS", unit: "ML", price: 85.00, description: "Serviços de manutenção corretiva e preventiva de estruturas Automidia com elementos de acabamento." },
+    { id: 45, cod: '45', name: "DESLOCAMENTO / VIAGEM - KM", category: "SERVIÇOS", unit: "KM", price: 5.33, description: "Serviços logísticos associados à entrega, transporte e instalação em diferentes localidades." },
+    { id: 46, cod: '46', name: "DESIGN", category: "SERVIÇOS", unit: "UNID.", price: 750.00, description: "Serviços de criação e adequação de layouts para impressão digital, alinhando identidade visual e requisitos técnicos de produção." },
+    { id: 47, cod: '47', name: "REMOÇÃO", category: "SERVIÇOS", unit: "M2", price: 45.00, description: "Serviços especializados de remoção de materiais existente, adesivos, lonas e/ou sistema Automidia." },
+    { id: 48, cod: '48', name: "FRETE / DESPACHO", category: "SERVIÇOS", unit: "UNID.", price: 350.00, description: "Serviços logísticos associados à entrega, transporte para diferentes localidades." },
+    { id: 49, cod: '49', name: "LONA OUTDOOR/FRONT-280gr / 1000*1000", category: "OUTROS", unit: "M2", price: 53.00, description: "Lona 280gr, com impressão digital em tinta solvente, ideais para banners, painéis e revestimentos de superfícies planas." },
+    { id: 50, cod: '50', name: "LONA OUTDOOR/FRONT-440gr / 1000*1000", category: "OUTROS", unit: "M2", price: 57.00, description: "Lona 440gr, com impressão digital em tinta solvente, ideais para banners, painéis e revestimentos de superfícies planas." },
+    { id: 51, cod: '51', name: "PLOTAGEM EM ADESIVO VINIL PREMIUM AMS®", category: "OUTROS", unit: "UNID.", price: 5320.00, description: "Plotagem parcial ou total em Adesivo AMS® Premium Polimérico, com impressão digital em alta resolução para aplicação sobre superfícies lisas ou corrugadas." },
+    { id: 52, cod: '52', name: "PLOTAGEM EM ADESIVO NA COR", category: "OUTROS", unit: "UNID.", price: 6380.00, description: "Plotagem parcial ou total em Adesivo Vinil automotivo de Cor Sólida para aplicação sobre superfícies lisas ou corrugadas." }
+  ]);
+  const [clients, setClients] = useState([]);
+  const [sellers, setSellers] = useState([]);
+  const [quotations, setQuotations] = useState([]);
+  const [canvasColors, setCanvasColors] = useState(['Branco', 'Preto', 'Azul', 'Vermelho', 'Verde']);
+  const [statuses, setStatuses] = useState(['Pendente', 'Aprovado', 'Recusado', 'Em execução']);
+  const [installationLocations, setInstallationLocations] = useState(['Favretto Curitiba', 'Sede do Cliente', 'Sem Instalação']);
+  const [paymentMethods, setPaymentMethods] = useState(['À vista (ou parcelamento sob consulta)', 'PIX', 'Parcelado', 'Boleto', 'Cartão']);
+  const [deliveryOptions, setDeliveryOptions] = useState(['A Combinar', 'Cliente Retira', 'Enviar p/ endereço do Cliente']);
+  const [newProduct, setNewProduct] = useState({ cod: '', name: '', category: '', unit: '', price: '' });
+  const [newClient, setNewClient] = useState({ name: '', document: '', stateRegistration: '', phone: '', email: '', address: '' });
+  const [newSeller, setNewSeller] = useState({ name: '', phone: '', email: '' });
+  const [newQuotation, setNewQuotation] = useState({
+    idCard: '',
+    clientId: '',
+    sellerId: '',
+    items: [],
+    status: '',
+    installationLocation: '',
+    delivery: '',
+    discount: '',
+    discountType: 'percentage',
+    validity: new Date().toISOString().split('T')[0],
+    paymentMethod: '',
+    observations: ''
+  });
+  const [showProductModal, setShowProductModal] = useState(false);
+  const [showClientModal, setShowClientModal] = useState(false);
+  const [showSellerModal, setShowSellerModal] = useState(false);
+  const [showColorModal, setShowColorModal] = useState(false);
+  const [showStatusModal, setShowStatusModal] = useState(false);
+  const [showLocationModal, setShowLocationModal] = useState(false);
+  const [showPaymentMethodModal, setShowPaymentMethodModal] = useState(false);
+  const [showDeliveryModal, setShowDeliveryModal] = useState(false);
+  const [editingProduct, setEditingProduct] = useState(null);
+  const [editingClient, setEditingClient] = useState(null);
+  const [editingSeller, setEditingSeller] = useState(null);
+  const [tempColor, setTempColor] = useState('');
+  const [tempStatus, setTempStatus] = useState('');
+  const [tempLocation, setTempLocation] = useState('');
+  const [tempPaymentMethod, setTempPaymentMethod] = useState('');
+  const [tempDeliveryOption, setTempDeliveryOption] = useState('');
+  const [editingQuotationId, setEditingQuotationId] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+
+  const formatCurrency = (value) => {
+    return new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(value);
+  };
+
+  const formatDate = (dateString) => {
+    if (!dateString) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+      const [year, month, day] = dateString.split('-');
+      return `${day}/${month}/${year}`;
+    }
+    const date = new Date(dateString);
+    return `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
+  };
+
+  // === FUNÇÕES DE PRODUTOS ===
+  const handleAddProduct = () => {
+    if (newProduct.name && newProduct.category && newProduct.unit && newProduct.price) {
+      const product = { id: Date.now(), ...newProduct, price: parseFloat(newProduct.price) };
+      setProducts([...products, product]);
+      setNewProduct({ cod: '', name: '', category: '', unit: '', price: '' });
+      setShowProductModal(false);
+    }
+  };
+
+  const handleEditProduct = () => {
+    if (editingProduct && newProduct.name && newProduct.category && newProduct.unit && newProduct.price) {
+      setProducts(products.map(p =>
+        p.id === editingProduct.id
+          ? { ...newProduct, id: editingProduct.id, price: parseFloat(newProduct.price) }
+          : p
+      ));
+      setEditingProduct(null);
+      setNewProduct({ cod: '', name: '', category: '', unit: '', price: '' });
+      setShowProductModal(false);
+    }
+  };
+
+  const handleDeleteProduct = (id) => {
+    setProducts(products.filter(p => p.id !== id));
+  };
+
+  // === FUNÇÕES DE CLIENTES ===
+  const handleAddClient = () => {
+    if (newClient.name || newClient.document || newClient.phone || newClient.email) {
+      const client = { id: Date.now(), ...newClient };
+      setClients([...clients, client]);
+      setNewClient({ name: '', document: '', stateRegistration: '', phone: '', email: '', address: '' });
+      setShowClientModal(false);
+    }
+  };
+
+  const handleEditClient = () => {
+    if (editingClient) {
+      setClients(clients.map(c =>
+        c.id === editingClient.id
+          ? { ...newClient, id: editingClient.id }
+          : c
+      ));
+      setEditingClient(null);
+      setNewClient({ name: '', document: '', stateRegistration: '', phone: '', email: '', address: '' });
+      setShowClientModal(false);
+    }
+  };
+
+  const handleDeleteClient = (id) => {
+    setClients(clients.filter(c => c.id !== id));
+  };
+
+  // === FUNÇÕES DE VENDEDORES ===
+  const handleAddSeller = () => {
+    if (newSeller.name || newSeller.phone || newSeller.email) {
+      const seller = { id: Date.now(), ...newSeller };
+      setSellers([...sellers, seller]);
+      setNewSeller({ name: '', phone: '', email: '' });
+      setShowSellerModal(false);
+    }
+  };
+
+  const handleEditSeller = () => {
+    if (editingSeller) {
+      setSellers(sellers.map(s =>
+        s.id === editingSeller.id
+          ? { ...newSeller, id: editingSeller.id }
+          : s
+      ));
+      setEditingSeller(null);
+      setNewSeller({ name: '', phone: '', email: '' });
+      setShowSellerModal(false);
+    }
+  };
+
+  const handleDeleteSeller = (id) => {
+    setSellers(sellers.filter(s => s.id !== id));
+  };
+
+  // === FUNÇÕES AUXILIARES ===
+  const handleAddColor = () => {
+    if (tempColor) {
+      setCanvasColors([...canvasColors, tempColor]);
+      setTempColor('');
+      setShowColorModal(false);
+    }
+  };
+
+  const handleDeleteColor = (color) => {
+    setCanvasColors(canvasColors.filter(c => c !== color));
+  };
+
+  const handleAddStatus = () => {
+    if (tempStatus) {
+      setStatuses([...statuses, tempStatus]);
+      setTempStatus('');
+      setShowStatusModal(false);
+    }
+  };
+
+  const handleDeleteStatus = (status) => {
+    setStatuses(statuses.filter(s => s !== status));
+  };
+
+  const handleAddLocation = () => {
+    if (tempLocation) {
+      setInstallationLocations([...installationLocations, tempLocation]);
+      setTempLocation('');
+      setShowLocationModal(false);
+    }
+  };
+
+  const handleDeleteLocation = (location) => {
+    setInstallationLocations(installationLocations.filter(l => l !== location));
+  };
+
+  const handleAddPaymentMethod = () => {
+    if (tempPaymentMethod) {
+      setPaymentMethods([...paymentMethods, tempPaymentMethod]);
+      setTempPaymentMethod('');
+      setShowPaymentMethodModal(false);
+    }
+  };
+
+  const handleDeletePaymentMethod = (method) => {
+    setPaymentMethods(paymentMethods.filter(m => m !== method));
+  };
+
+  // === FUNÇÕES DE ENTREGA ===
+  const handleAddDeliveryOption = () => {
+    if (tempDeliveryOption.trim()) {
+      setDeliveryOptions([...deliveryOptions, tempDeliveryOption.trim()]);
+      setTempDeliveryOption('');
+      setShowDeliveryModal(false);
+    }
+  };
+
+  const handleDeleteDeliveryOption = (option) => {
+    setDeliveryOptions(deliveryOptions.filter(o => o !== option));
+  };
+
+  // === FUNÇÕES DE ORÇAMENTO ===
+  const handleAddItem = () => {
+    const newItem = {
+      id: Date.now(),
+      productId: '',
+      quantity: 1,
+      length: 0,
+      height: 0,
+      canvasColor: '',
+      printPercentage: 0,
+      itemDiscount: 0,
+      unitPrice: 0,
+      subtotal: 0,
+      finalPrice: 0
+    };
+    setNewQuotation({ ...newQuotation, items: [...newQuotation.items, newItem] });
+  };
+
+  const handleUpdateItem = (itemId, field, value) => {
+    const updatedItems = newQuotation.items.map(item => {
+      if (item.id === itemId) {
+        const updatedItem = { ...item, [field]: value };
+        if (field === 'productId') {
+          const selectedProduct = products.find(p => p.id === parseInt(value));
+          if (selectedProduct) updatedItem.unitPrice = selectedProduct.price;
+        }
+        let areaTotal = 1;
+        const selectedProduct = products.find(p => p.id === parseInt(updatedItem.productId));
+        if (selectedProduct) {
+          if (selectedProduct.unit === 'ML') areaTotal = updatedItem.quantity * updatedItem.length;
+          else if (selectedProduct.unit === 'M2') areaTotal = updatedItem.quantity * updatedItem.length * updatedItem.height;
+          else areaTotal = updatedItem.quantity;
+        }
+        updatedItem.subtotal = updatedItem.unitPrice * areaTotal;
+        let priceAfterPrint = updatedItem.printPercentage === 0
+          ? updatedItem.subtotal
+          : updatedItem.subtotal * (updatedItem.printPercentage / 100);
+        const itemDiscount = parseFloat(updatedItem.itemDiscount) || 0;
+        const priceAfterItemDiscount = priceAfterPrint * (1 - itemDiscount / 100);
+        updatedItem.finalPrice = priceAfterItemDiscount;
+        return updatedItem;
+      }
+      return item;
+    });
+    setNewQuotation({ ...newQuotation, items: updatedItems });
+  };
+
+  const handleRemoveItem = (itemId) => {
+    setNewQuotation({ ...newQuotation, items: newQuotation.items.filter(item => item.id !== itemId) });
+  };
+
+  const calculateItemsTotal = (items) => {
+    return items.reduce((sum, item) => sum + item.finalPrice, 0);
+  };
+
+  const calculateTotalValue = () => {
+    const itemsTotal = calculateItemsTotal(newQuotation.items);
+    let discountValue = 0;
+    if (newQuotation.discount) {
+      if (newQuotation.discountType === 'percentage') {
+        discountValue = itemsTotal * (parseFloat(newQuotation.discount) / 100);
+      } else {
+        discountValue = parseFloat(newQuotation.discount);
+      }
+    }
+    return itemsTotal - discountValue;
+  };
+
+  const handleSaveQuotation = () => {
+    if (!newQuotation.clientId || !newQuotation.sellerId || newQuotation.items.length === 0) {
+      alert('Preencha todos os campos obrigatórios e adicione pelo menos um item.');
+      return;
+    }
+    const clientData = clients.find(c => c.id === parseInt(newQuotation.clientId));
+    const sellerData = sellers.find(s => s.id === parseInt(newQuotation.sellerId));
+    const itemsTotal = calculateItemsTotal(newQuotation.items);
+    let discountValue = 0;
+    if (newQuotation.discount) {
+      if (newQuotation.discountType === 'percentage') {
+        discountValue = itemsTotal * (parseFloat(newQuotation.discount) / 100);
+      } else {
+        discountValue = parseFloat(newQuotation.discount);
+      }
+    }
+    const totalValue = itemsTotal - discountValue;
+    const quotationData = {
+      ...newQuotation,
+      totalValue,
+      createdAt: editingQuotationId ? quotations.find(q => q.id === editingQuotationId)?.createdAt || new Date().toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+      clientData: clientData || null,
+      sellerData: sellerData || null
+    };
+    if (editingQuotationId) {
+      setQuotations(quotations.map(q => q.id === editingQuotationId ? { ...quotationData, id: editingQuotationId } : q));
+      setEditingQuotationId(null);
+    } else {
+      setQuotations([...quotations, { ...quotationData, id: Date.now() }]);
+    }
+    setNewQuotation({
+      idCard: '',
+      clientId: '',
+      sellerId: '',
+      items: [],
+      status: '',
+      installationLocation: '',
+      delivery: '',
+      discount: '',
+      discountType: 'percentage',
+      validity: new Date().toISOString().split('T')[0],
+      paymentMethod: '',
+      observations: ''
+    });
+    setActivePage('quotations');
+  };
+
+  const handleDeleteQuotation = (id) => {
+    setQuotations(quotations.filter(q => q.id !== id));
+  };
+
+  // === PERSISTÊNCIA ===
+  useEffect(() => {
+    const loadFromStorage = (key, defaultValue = []) => {
+      const data = localStorage.getItem(key);
+      return data ? JSON.parse(data) : defaultValue;
+    };
+    setProducts(loadFromStorage('favrettoProducts', products));
+    setClients(loadFromStorage('favrettoClients', []));
+    setSellers(loadFromStorage('favrettoSellers', []));
+    setQuotations(loadFromStorage('favrettoQuotations', []));
+    setCanvasColors(loadFromStorage('favrettoCanvasColors', ['Branca', 'Preto', 'Azul', 'Vermelho', 'Verde']));
+    setStatuses(loadFromStorage('favrettoStatuses', ['Pendente', 'Aprovado', 'Recusado', 'Em execução']));
+    setInstallationLocations(loadFromStorage('favrettoInstallationLocations', ['Favretto Curitiba', 'Sede do Cliente', 'Sem Instalação']));
+    setPaymentMethods(loadFromStorage('favrettoPaymentMethods', ['À vista (ou parcelamento sob consulta)', 'PIX', 'Parcelado', 'Boleto', 'Cartão']));
+    setDeliveryOptions(loadFromStorage('favrettoDeliveryOptions', ['A Combinar', 'Cliente Retira', 'Enviar p/ endereço do Cliente']));
+  }, []);
+
+  useEffect(() => localStorage.setItem('favrettoProducts', JSON.stringify(products)), [products]);
+  useEffect(() => localStorage.setItem('favrettoClients', JSON.stringify(clients)), [clients]);
+  useEffect(() => localStorage.setItem('favrettoSellers', JSON.stringify(sellers)), [sellers]);
+  useEffect(() => localStorage.setItem('favrettoQuotations', JSON.stringify(quotations)), [quotations]);
+  useEffect(() => localStorage.setItem('favrettoCanvasColors', JSON.stringify(canvasColors)), [canvasColors]);
+  useEffect(() => localStorage.setItem('favrettoStatuses', JSON.stringify(statuses)), [statuses]);
+  useEffect(() => localStorage.setItem('favrettoInstallationLocations', JSON.stringify(installationLocations)), [installationLocations]);
+  useEffect(() => localStorage.setItem('favrettoPaymentMethods', JSON.stringify(paymentMethods)), [paymentMethods]);
+  useEffect(() => localStorage.setItem('favrettoDeliveryOptions', JSON.stringify(deliveryOptions)), [deliveryOptions]);
+
+   // === EXPORTAÇÃO ===
+  const generateExcel = (quotation) => {
+    const client = quotation.clientData;
+    const seller = quotation.sellerData;
+    const itemsTotal = calculateItemsTotal(quotation.items);
+    let csvContent = "text/csv;charset=utf-8,";
+    csvContent += "ORÇAMENTO FAVRETTO COMUNICAÇÃO VISUAL\n";
+    csvContent += `ID do Orçamento:,${quotation.id}\n`;
+    if (quotation.idCard) csvContent += `ID Card:,${quotation.idCard}\n`;
+    csvContent += `Cliente:,${client?.name || 'Não encontrado'}\n`;
+    csvContent += `Vendedor:,${seller?.name || 'Não encontrado'}\n`;
+    csvContent += `Status:,${quotation.status}\n`;
+    csvContent += `Data de Emissão:,${formatDate(quotation.createdAt)}\n`;
+    csvContent += `Validade:,${formatDate(quotation.validity)}\n`;
+    csvContent += `Forma de Pagamento:,${quotation.paymentMethod || 'Não informado'}\n`;
+    csvContent += `Local de Instalação:,${quotation.installationLocation || 'Não informado'}\n`;
+    csvContent += `Entrega:,${quotation.delivery || 'Não informado'}\n`;
+    if (client?.document) csvContent += `CNPJ/CPF:,${client.document}\n`;
+    if (client?.stateRegistration) csvContent += `Inscrição Estadual:,${client.stateRegistration}\n`;
+    if (client?.phone) csvContent += `Telefone:,${client.phone}\n`;
+    if (client?.email) csvContent += `Email:,${client.email}\n`;
+    if (client?.address) csvContent += `Endereço:,${client.address}\n`;
+    if (quotation.observations) csvContent += `Observações:,${quotation.observations.replace(/\n/g, ' ')}\n`;
+    csvContent += "\nItens do Orçamento\n";
+    csvContent += "Produto,Quantidade,Comprimento,Altura,Cor,% Impressão,Subtotal,% Desc. Item,Preço Final\n";
+    quotation.items.forEach(item => {
+      const product = products.find(p => p.id === parseInt(item.productId));
+      csvContent += `"${product?.name || 'Não encontrado'}",${item.quantity},${item.length},${item.height},"${item.canvasColor}",${item.printPercentage}%,${formatCurrency(item.subtotal).replace('R$ ', '').replace('.', '').replace(',', '.')},${item.itemDiscount}%,${formatCurrency(item.finalPrice).replace('R$ ', '').replace('.', '').replace(',', '.')}\n`;
+    });
+    csvContent += "\n";
+    csvContent += `Valor Total dos Itens:,${formatCurrency(itemsTotal).replace('R$ ', '').replace('.', '').replace(',', '.')}\n`;
+    if (quotation.discount) {
+      csvContent += "Desconto:," + (quotation.discountType === 'percentage' ? `${quotation.discount}%` : `${formatCurrency(parseFloat(quotation.discount)).replace('R$ ', '').replace('.', '').replace(',', '.')}`) + "\n";
+    }
+    csvContent += "Valor Total:," + formatCurrency(quotation.totalValue).replace('R$ ', '').replace('.', '').replace(',', '.');
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `orcamento_favretto_${quotation.id}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const handlePrintQuotation = (quotation) => {
+    const printWindow = window.open('', '_blank');
+    const client = quotation.clientData;
+    const seller = quotation.sellerData;
+    const itemsTotal = calculateItemsTotal(quotation.items);
+    printWindow.document.write(`
+      <html>
+        <head>
+          <title>Orçamento #${quotation.id} - Favretto Comunicação Visual</title>
+          <style>
+            body { font-family: 'Arial', sans-serif; margin: 40px; color: #333; }
+            .header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #2e7d32; padding-bottom: 20px; }
+            .company-logo { font-size: 28px; font-weight: bold; color: #2e7d32; margin-bottom: 10px; }
+            .company-info { font-size: 14px; color: #666; margin-bottom: 20px; }
+            .quotation-title { font-size: 24px; margin: 20px 0; color: #2e7d32; font-weight: bold; }
+            .info-section { margin-bottom: 30px; padding: 15px; background-color: #f8f9fa; border-radius: 5px; }
+            .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .info-item { margin-bottom: 8px; }
+            .info-label { font-weight: bold; display: inline-block; width: 220px; color: #2e7d32; }
+            table { width: 100%; border-collapse: collapse; margin: 30px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+            th, td { border: 1px solid #ddd; padding: 12px; text-align: left; vertical-align: top; }
+            th { background-color: #2e7d32; color: white; font-weight: bold; text-transform: uppercase; font-size: 12px; }
+            tr:nth-child(even) { background-color: #f8f9fa; }
+            tr:hover { background-color: #e8f5e8; }
+            .items-total { text-align: right; margin-top: 15px; padding: 15px; background-color: #f8f9fa; border-radius: 5px; font-size: 16px; font-weight: bold; color: #4a5568; }
+            .total-section { text-align: right; margin-top: 15px; padding: 20px; background-color: #e8f5e8; border-radius: 5px; font-size: 18px; font-weight: bold; }
+            .discount-item { text-align: right; color: #d32f2f; font-weight: bold; }
+            .footer-info { margin-top: 30px; padding: 15px; background-color: #f8f9fa; border-radius: 5px; }
+            .footer-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+            .footer { margin-top: 50px; text-align: center; font-size: 12px; color: #666; border-top: 1px solid #ddd; padding-top: 20px; }
+            .signature-section { margin-top: 60px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+            .signature-line { border-top: 1px solid #333; margin-top: 40px; padding-top: 5px; text-align: center; font-weight: bold; }
+            @media print { body { margin: 0; padding: 20px; } .no-print { display: none; } }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <div class="company-logo">FAVRETTO COMUNICAÇÃO VISUAL</div>
+            <div class="company-info">
+              CNPJ: 08.803.929/0001-60<br>
+              Rua Martha Gembaroski Tuleski, 400 - Curitiba/PR - 81460-280<br>
+              Telefone: (41) 3023-5679
+            </div>
+            <div class="quotation-title">ORÇAMENTO #${quotation.id}</div>
+          </div>
+          <div class="info-section">
+            <div class="info-grid">
+              <div class="info-item"><span class="info-label">Cliente:</span> ${client?.name || 'Não encontrado'}</div>
+              ${quotation.idCard ? `<div class="info-item"><span class="info-label">ID Card:</span> ${quotation.idCard}</div>` : ''}
+              <div class="info-item"><span class="info-label">Vendedor:</span> ${seller?.name || 'Não encontrado'}</div>
+              <div class="info-item"><span class="info-label">Status:</span> ${quotation.status}</div>
+              <div class="info-item"><span class="info-label">Data de Emissão:</span> ${formatDate(quotation.createdAt)}</div>
+              <div class="info-item"><span class="info-label">Validade:</span> ${formatDate(quotation.validity)}</div>
+              ${client?.document ? `<div class="info-item"><span class="info-label">CNPJ/CPF:</span> ${client.document}</div>` : ''}
+              ${client?.stateRegistration ? `<div class="info-item"><span class="info-label">Inscrição Estadual:</span> ${client.stateRegistration}</div>` : ''}
+              ${client?.phone ? `<div class="info-item"><span class="info-label">Telefone:</span> ${client.phone}</div>` : ''}
+              ${client?.email ? `<div class="info-item"><span class="info-label">Email:</span> ${client.email}</div>` : ''}
+              ${client?.address ? `<div class="info-item"><span class="info-label">Endereço:</span> ${client.address}</div>` : ''}
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Produto</th><th>Quant.</th><th>Comp.</th><th>Alt.</th><th>Cor</th><th>% Imp.</th><th>Subtotal</th><th>% Desc.</th><th>Preço Final</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${quotation.items.map(item => {
+                const product = products.find(p => p.id === parseInt(item.productId));
+                return `
+                  <tr>
+                    <td>${product?.name || 'Não encontrado'}</td>
+                    <td>${item.quantity}</td>
+                    <td>${item.length}</td>
+                    <td>${item.height}</td>
+                    <td>${item.canvasColor}</td>
+                    <td>${item.printPercentage}%</td>
+                    <td>${formatCurrency(item.subtotal)}</td>
+                    <td>${item.itemDiscount > 0 ? item.itemDiscount + '%' : '-'}</td>
+                    <td>${formatCurrency(item.finalPrice)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+          <div class="items-total">Valor Total dos Itens: ${formatCurrency(itemsTotal)}</div>
+          <div class="total-section">
+            ${quotation.discount ? `<div class="discount-item">Desconto: ${quotation.discountType === 'percentage' ? `${quotation.discount}%` : formatCurrency(parseFloat(quotation.discount))}</div>` : ''}
+            <div>VALOR TOTAL: ${formatCurrency(quotation.totalValue)}</div>
+          </div>
+          <div class="footer-info">
+            <h3 class="text-lg font-semibold text-gray-700">Informações Adicionais</h3>
+            <div class="footer-info-grid">
+              <div><span class="font-medium">Forma de Pagamento:</span> ${quotation.paymentMethod || 'Não informado'}</div>
+              <div><span class="font-medium">Local de Instalação:</span> ${quotation.installationLocation || 'Não informado'}</div>
+              <div><span class="font-medium">Entrega:</span> ${quotation.delivery || 'Não informado'}</div>
+              <div><span class="font-medium">Observações:</span> ${quotation.observations || 'Nenhuma observação'}</div>
+            </div>
+          </div>
+          <div class="signature-section">
+            <div><div class="signature-line">Assinatura do Cliente</div></div>
+            <div><div class="signature-line">Assinatura do Vendedor</div></div>
+          </div>
+          <div class="footer">
+            Orçamento gerado em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR')}<br>
+            Este orçamento é válido até ${formatDate(quotation.validity)}. Para mais informações, entre em contato conosco.
+          </div>
+        </body>
+      </html>
+    `);
+    printWindow.document.close();
+    setTimeout(() => printWindow.print(), 500);
+  };
+
+  // === DASHBOARD ===
+  const totalClients = clients.length;
+  const totalQuotations = quotations.length;
+  const totalQuotationsValue = quotations.reduce((sum, q) => sum + q.totalValue, 0);
+  const pendingQuotations = quotations.filter(q => q.status === 'Pendente');
+  const approvedQuotations = quotations.filter(q => q.status === 'Aprovado');
+  const rejectedQuotations = quotations.filter(q => q.status === 'Recusado');
+  const inProgressQuotations = quotations.filter(q => q.status === 'Em execução');
+  const pendingCount = pendingQuotations.length;
+  const approvedCount = approvedQuotations.length;
+  const rejectedCount = rejectedQuotations.length;
+  const inProgressCount = inProgressQuotations.length;
+  const pendingValue = pendingQuotations.reduce((sum, q) => sum + q.totalValue, 0);
+  const approvedValue = approvedQuotations.reduce((sum, q) => sum + q.totalValue, 0);
+  const rejectedValue = rejectedQuotations.reduce((sum, q) => sum + q.totalValue, 0);
+  const inProgressValue = inProgressQuotations.reduce((sum, q) => sum + q.totalValue, 0);
+  const filteredQuotations = quotations.filter(quotation => {
+    const client = quotation.clientData;
+    const seller = quotation.sellerData;
+    const searchLower = searchTerm.toLowerCase();
+    return (
+      quotation.id.toString().includes(searchLower) ||
+      (client?.name && client.name.toLowerCase().includes(searchLower)) ||
+      (seller?.name && seller.name.toLowerCase().includes(searchLower)) ||
+      (quotation.status && quotation.status.toLowerCase().includes(searchLower)) ||
+      (quotation.paymentMethod && quotation.paymentMethod.toLowerCase().includes(searchLower)) ||
+      (quotation.delivery && quotation.delivery.toLowerCase().includes(searchLower))
+    );
+  });
+  const categories = ['all', ...new Set(products.map(p => p.category))];
+  const filteredProducts = selectedCategory === 'all' ? products : products.filter(p => p.category === selectedCategory);
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-green-700 text-white shadow-lg">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex justify-between items-center">
+            <h1 className="text-2xl font-bold">Favretto Comunicação Visual</h1>
+            <nav>
+              <ul className="flex space-x-4">
+                <li><button onClick={() => setActivePage('dashboard')} className={`px-3 py-2 rounded-md ${activePage === 'dashboard' ? 'bg-yellow-500 text-green-900 font-bold' : 'hover:bg-green-600'}`}>Dashboard</button></li>
+                <li><button onClick={() => setActivePage('products')} className={`px-3 py-2 rounded-md ${activePage === 'products' ? 'bg-yellow-500 text-green-900 font-bold' : 'hover:bg-green-600'}`}>Produtos</button></li>
+                <li><button onClick={() => setActivePage('clients')} className={`px-3 py-2 rounded-md ${activePage === 'clients' ? 'bg-yellow-500 text-green-900 font-bold' : 'hover:bg-green-600'}`}>Clientes</button></li>
+                <li><button onClick={() => setActivePage('sellers')} className={`px-3 py-2 rounded-md ${activePage === 'sellers' ? 'bg-yellow-500 text-green-900 font-bold' : 'hover:bg-green-600'}`}>Vendedores</button></li>
+                <li>
+                  <button
+                    onClick={() => {
+                      setActivePage('new-quotation');
+                      setEditingQuotationId(null);
+                      setNewQuotation({
+                        idCard: '',
+                        clientId: '',
+                        sellerId: '',
+                        items: [],
+                        status: '',
+                        installationLocation: '',
+                        delivery: '',
+                        discount: '',
+                        discountType: 'percentage',
+                        validity: new Date().toISOString().split('T')[0],
+                        paymentMethod: '',
+                        observations: ''
+                      });
+                    }}
+                    className={`px-3 py-2 rounded-md ${activePage === 'new-quotation' ? 'bg-yellow-500 text-green-900 font-bold' : 'hover:bg-green-600'}`}
+                  >
+                    Novo Orçamento
+                  </button>
+                </li>
+                <li><button onClick={() => setActivePage('quotations')} className={`px-3 py-2 rounded-md ${activePage === 'quotations' ? 'bg-yellow-500 text-green-900 font-bold' : 'hover:bg-green-600'}`}>Lista de Orçamentos</button></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </header>
+      <main className="container mx-auto px-4 py-8">
+        {/* Dashboard */}
+        {activePage === 'dashboard' && (
+          <div className="space-y-6">
+            <h2 className="text-3xl font-bold text-green-800 mb-6">Dashboard</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+                <h3 className="text-lg font-semibold text-gray-700">Total de Clientes</h3>
+                <p className="text-3xl font-bold text-green-600 mt-2">{totalClients}</p>
+              </div>
+              <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-500">
+                <h3 className="text-lg font-semibold text-gray-700">Total de Orçamentos</h3>
+                <p className="text-3xl font-bold text-yellow-600 mt-2">{totalQuotations}</p>
+                <p className="text-lg text-gray-600 mt-1">{formatCurrency(totalQuotationsValue)}</p>
+              </div>
+              <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
+                <h3 className="text-lg font-semibold text-gray-700">Orçamentos Pendentes</h3>
+                <p className="text-3xl font-bold text-blue-600 mt-2">{pendingCount}</p>
+                <p className="text-lg text-gray-600 mt-1">{formatCurrency(pendingValue)}</p>
+              </div>
+              <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+                <h3 className="text-lg font-semibold text-gray-700">Orçamentos Aprovados</h3>
+                <p className="text-3xl font-bold text-green-600 mt-2">{approvedCount}</p>
+                <p className="text-lg text-gray-600 mt-1">{formatCurrency(approvedValue)}</p>
+              </div>
+              <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500">
+                <h3 className="text-lg font-semibold text-gray-700">Orçamentos Recusados</h3>
+                <p className="text-3xl font-bold text-red-600 mt-2">{rejectedCount}</p>
+                <p className="text-lg text-gray-600 mt-1">{formatCurrency(rejectedValue)}</p>
+              </div>
+              <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500">
+                <h3 className="text-lg font-semibold text-gray-700">Orçamentos Em Execução</h3>
+                <p className="text-3xl font-bold text-purple-600 mt-2">{inProgressCount}</p>
+                <p className="text-lg text-gray-600 mt-1">{formatCurrency(inProgressValue)}</p>
+              </div>
+            </div>
+          </div>
+        )}
+        {/* Products */}
+        {activePage === 'products' && (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-3xl font-bold text-green-800">Produtos</h2>
+              <button onClick={() => { setEditingProduct(null); setNewProduct({ cod: '', name: '', category: '', unit: '', price: '' }); setShowProductModal(true); }} className="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-2 px-4 rounded-md transition duration-300">+ Novo Produto</button>
+            </div>
+            <div className="bg-white p-4 rounded-lg shadow-md">
+              <label className="block text-sm font-medium text-gray-700 mb-2">Filtrar por Categoria</label>
+              <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500">
+                {categories.map(category => <option key={category} value={category}>{category === 'all' ? 'Todas as Categorias' : category}</option>)}
+              </select>
+            </div>
+            <div className="bg-white rounded-lg shadow-md overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">COD</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Produto</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Categoria</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unidade</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Valor Unit.</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {filteredProducts.map(product => (
+                      <tr key={product.id} className="hover:bg-gray-50">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{product.cod}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{product.name}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{product.category}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{product.unit}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{formatCurrency(product.price)}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                          <button onClick={() => { setEditingProduct(product); setNewProduct({ cod: product.cod, name: product.name, category: product.category, unit: product.unit, price: product.price.toString() }); setShowProductModal(true); }} className="text-yellow-600 hover:text-yellow-900 mr-3">Editar</button>
+                          <button onClick={() => handleDeleteProduct(product.id)} className="text-red-600 hover:text-red-900">Excluir</button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+        {/* Clients */}
+        {activePage === 'clients' && (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-3xl font-bold text-green-800">Clientes</h2>
+              <button onClick={() => { setEditingClient(null); setNewClient({ name: '', document: '', stateRegistration: '', phone: '', email: '', address: '' }); setShowClientModal(true); }} className="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-2 px-4 rounded-md transition duration-300">+ Novo Cliente</button>
+            </div>
+            <div className="bg-white rounded-lg shadow-md overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">CNPJ/CPF</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Inscr. Estadual</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Telefone</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Endereço</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {clients.map(client => (
+                      <tr key={client.id} className="hover:bg-gray-50">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{client.name}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{client.document}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{client.stateRegistration || '-'}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{client.phone}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{client.email}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{client.address}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                          <button onClick={() => { setEditingClient(client); setNewClient({ name: client.name, document: client.document, stateRegistration: client.stateRegistration, phone: client.phone, email: client.email, address: client.address }); setShowClientModal(true); }} className="text-yellow-600 hover:text-yellow-900 mr-3">Editar</button>
+                          <button onClick={() => handleDeleteClient(client.id)} className="text-red-600 hover:text-red-900">Excluir</button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+        {/* Sellers */}
+        {activePage === 'sellers' && (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-3xl font-bold text-green-800">Vendedores</h2>
+              <button onClick={() => { setEditingSeller(null); setNewSeller({ name: '', phone: '', email: '' }); setShowSellerModal(true); }} className="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-2 px-4 rounded-md transition duration-300">+ Novo Vendedor</button>
+            </div>
+            <div className="bg-white rounded-lg shadow-md overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Telefone</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {sellers.map(seller => (
+                      <tr key={seller.id} className="hover:bg-gray-50">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{seller.name}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{seller.phone}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{seller.email}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                          <button onClick={() => { setEditingSeller(seller); setNewSeller({ name: seller.name, phone: seller.phone, email: seller.email }); setShowSellerModal(true); }} className="text-yellow-600 hover:text-yellow-900 mr-3">Editar</button>
+                          <button onClick={() => handleDeleteSeller(seller.id)} className="text-red-600 hover:text-red-900">Excluir</button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+        {/* New Quotation */}
+        {activePage === 'new-quotation' && (
+          <div className="space-y-6">
+            <h2 className="text-3xl font-bold text-green-800">Novo Orçamento</h2>
+            <div className="bg-white p-6 rounded-lg shadow-md">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">ID Card</label>
+                  <input
+                    type="text"
+                    value={newQuotation.idCard}
+                    onChange={(e) => setNewQuotation({...newQuotation, idCard: e.target.value})}
+                    className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500"
+                    placeholder="Digite o ID Card..."
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Cliente</label>
+                  <div className="flex">
+                    <select value={newQuotation.clientId} onChange={(e) => setNewQuotation({...newQuotation, clientId: e.target.value})} className="flex-grow p-2 border border-gray-300 rounded-l-md focus:ring-green-500 focus:border-green-500">
+                      <option value="">Selecione um cliente</option>
+                      {clients.map(client => <option key={client.id} value={client.id}>{client.name} {client.document && `(${client.document})`}</option>)}
+                    </select>
+                    <button onClick={() => { setEditingClient(null); setNewClient({ name: '', document: '', stateRegistration: '', phone: '', email: '', address: '' }); setShowClientModal(true); }} className="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-2 px-4 rounded-r-md transition duration-300">+</button>
+                    <button onClick={() => { const selectedClient = clients.find(c => c.id === parseInt(newQuotation.clientId)); if (selectedClient) { setEditingClient(selectedClient); setNewClient({ name: selectedClient.name, document: selectedClient.document, stateRegistration: selectedClient.stateRegistration, phone: selectedClient.phone, email: selectedClient.email, address: selectedClient.address }); setShowClientModal(true); } }} disabled={!newQuotation.clientId} className="ml-2 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-r-md transition duration-300 disabled:bg-gray-400">Editar</button>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Vendedor</label>
+                  <select value={newQuotation.sellerId} onChange={(e) => setNewQuotation({...newQuotation, sellerId: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500">
+                    <option value="">Selecione um vendedor</option>
+                    {sellers.map(seller => <option key={seller.id} value={seller.id}>{seller.name}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                  <div className="flex">
+                    <select value={newQuotation.status} onChange={(e) => setNewQuotation({...newQuotation, status: e.target.value})} className="flex-grow p-2 border border-gray-300 rounded-l-md focus:ring-green-500 focus:border-green-500">
+                      <option value="">Selecione um status</option>
+                      {statuses.map(status => <option key={status} value={status}>{status}</option>)}
+                    </select>
+                    <button onClick={() => { setTempStatus(''); setShowStatusModal(true); }} className="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-2 px-4 rounded-r-md transition duration-300">+</button>
+                    <button onClick={() => { setTempStatus(newQuotation.status); setShowStatusModal(true); }} disabled={!newQuotation.status} className="ml-2 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-r-md transition duration-300 disabled:bg-gray-400">Editar</button>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Local de Instalação</label>
+                  <div className="flex">
+                    <select value={newQuotation.installationLocation} onChange={(e) => setNewQuotation({...newQuotation, installationLocation: e.target.value})} className="flex-grow p-2 border border-gray-300 rounded-l-md focus:ring-green-500 focus:border-green-500">
+                      <option value="">Selecione um local</option>
+                      {installationLocations.map(location => <option key={location} value={location}>{location}</option>)}
+                    </select>
+                    <button onClick={() => { setTempLocation(''); setShowLocationModal(true); }} className="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-2 px-4 rounded-r-md transition duration-300">+</button>
+                    <button onClick={() => { setTempLocation(newQuotation.installationLocation); setShowLocationModal(true); }} disabled={!newQuotation.installationLocation} className="ml-2 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-r-md transition duration-300 disabled:bg-gray-400">Editar</button>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Validade da Proposta</label>
+                  <input type="date" value={newQuotation.validity} onChange={(e) => setNewQuotation({...newQuotation, validity: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Descontos</label>
+                  <div className="flex space-x-2">
+                    <select value={newQuotation.discountType} onChange={(e) => setNewQuotation({...newQuotation, discountType: e.target.value})} className="w-1/3 p-2 border border-gray-300 rounded-l-md focus:ring-green-500 focus:border-green-500">
+                      <option value="percentage">%</option>
+                      <option value="currency">R$</option>
+                    </select>
+                    <input type="number" value={newQuotation.discount} onChange={(e) => setNewQuotation({...newQuotation, discount: e.target.value})} placeholder="0" className="w-2/3 p-2 border border-gray-300 rounded-r-md focus:ring-green-500 focus:border-green-500" />
+                  </div>
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Forma de Pagamento</label>
+                  <div className="flex">
+                    <select value={newQuotation.paymentMethod} onChange={(e) => setNewQuotation({...newQuotation, paymentMethod: e.target.value})} className="flex-grow p-2 border border-gray-300 rounded-l-md focus:ring-green-500 focus:border-green-500">
+                      <option value="">Selecione uma forma de pagamento</option>
+                      {paymentMethods.map(method => <option key={method} value={method}>{method}</option>)}
+                    </select>
+                    <button onClick={() => { setTempPaymentMethod(''); setShowPaymentMethodModal(true); }} className="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-2 px-4 rounded-r-md transition duration-300">+</button>
+                    <button onClick={() => { setTempPaymentMethod(newQuotation.paymentMethod); setShowPaymentMethodModal(true); }} disabled={!newQuotation.paymentMethod} className="ml-2 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-r-md transition duration-300 disabled:bg-gray-400">Editar</button>
+                  </div>
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Entrega</label>
+                  <div className="flex">
+                    <select
+                      value={newQuotation.delivery}
+                      onChange={(e) => setNewQuotation({ ...newQuotation, delivery: e.target.value })}
+                      className="flex-grow p-2 border border-gray-300 rounded-l-md focus:ring-green-500 focus:border-green-500"
+                    >
+                      <option value="">Selecione uma opção de entrega</option>
+                      {deliveryOptions.map(option => (
+                        <option key={option} value={option}>{option}</option>
+                      ))}
+                    </select>
+                    <button
+                      onClick={() => { setTempDeliveryOption(''); setShowDeliveryModal(true); }}
+                      className="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-2 px-4 rounded-r-md transition duration-300"
+                    >
+                      +
+                    </button>
+                    <button
+                      onClick={() => { setTempDeliveryOption(newQuotation.delivery); setShowDeliveryModal(true); }}
+                      disabled={!newQuotation.delivery}
+                      className="ml-2 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-r-md transition duration-300 disabled:bg-gray-400"
+                    >
+                      Editar
+                    </button>
+                  </div>
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Observações</label>
+                  <textarea value={newQuotation.observations} onChange={(e) => setNewQuotation({...newQuotation, observations: e.target.value})} rows="4" className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" placeholder="Digite observações pertinentes ao orçamento..." />
+                </div>
+              </div>
+            </div>
+            <div className="bg-white p-6 rounded-lg shadow-md">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-xl font-semibold text-gray-700">Itens do Orçamento</h3>
+                <button onClick={handleAddItem} className="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-2 px-4 rounded-md transition duration-300">+ Adicionar Item</button>
+              </div>
+              {newQuotation.items.map(item => (
+                <div key={item.id} className="border border-gray-200 rounded-lg p-4 mb-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Produto</label>
+                      <select value={item.productId} onChange={(e) => handleUpdateItem(item.id, 'productId', e.target.value)} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500">
+                        <option value="">Selecione um produto</option>
+                        {products.map(product => <option key={product.id} value={product.id}>{product.name} - {formatCurrency(product.price)}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Quantidade</label>
+                      <input type="number" value={item.quantity} onChange={(e) => handleUpdateItem(item.id, 'quantity', e.target.value)} min="1" className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Comprimento</label>
+                      <input type="number" value={item.length} onChange={(e) => handleUpdateItem(item.id, 'length', e.target.value)} step="0.01" className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Altura</label>
+                      <input type="number" value={item.height} onChange={(e) => handleUpdateItem(item.id, 'height', e.target.value)} step="0.01" className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Cor da Lona</label>
+                      <div className="flex">
+                        <select value={item.canvasColor} onChange={(e) => handleUpdateItem(item.id, 'canvasColor', e.target.value)} className="flex-grow p-2 border border-gray-300 rounded-l-md focus:ring-green-500 focus:border-green-500">
+                          <option value="">Selecione uma cor</option>
+                          {canvasColors.map(color => <option key={color} value={color}>{color}</option>)}
+                        </select>
+                        <button onClick={() => { setTempColor(''); setShowColorModal(true); }} className="bg-yellow-500 hover:bg-yellow-600 text-green-900 font-bold py-2 px-4 rounded-r-md transition duration-300">+</button>
+                        <button onClick={() => { setTempColor(item.canvasColor); setShowColorModal(true); }} disabled={!item.canvasColor} className="ml-2 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-r-md transition duration-300 disabled:bg-gray-400">Editar</button>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">% de Impressão</label>
+                      <input type="number" value={item.printPercentage} onChange={(e) => handleUpdateItem(item.id, 'printPercentage', e.target.value)} min="0" max="100" className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">% Desconto Item</label>
+                      <input
+                        type="number"
+                        value={item.itemDiscount}
+                        onChange={(e) => handleUpdateItem(item.id, 'itemDiscount', e.target.value)}
+                        min="0"
+                        max="100"
+                        className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500"
+                        placeholder="0"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Valor Unitário</label>
+                      <input type="text" value={formatCurrency(item.unitPrice)} readOnly className="w-full p-2 border border-gray-300 rounded-md bg-gray-50" />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Subtotal</label>
+                      <input type="text" value={formatCurrency(item.subtotal)} readOnly className="w-full p-2 border border-gray-300 rounded-md bg-gray-50" />
+                    </div>
+                  </div>
+                  <div className="mt-4">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Preço Final</label>
+                    <input type="text" value={formatCurrency(item.finalPrice)} readOnly className="w-full p-2 border border-gray-300 rounded-md bg-gray-50" />
+                  </div>
+                  <div className="mt-4 text-right">
+                    <button onClick={() => handleRemoveItem(item.id)} className="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-md transition duration-300">Remover Item</button>
+                  </div>
+                </div>
+              ))}
+              <div className="mt-6 p-4 bg-green-50 rounded-lg">
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-lg font-semibold text-gray-700">Valor Total dos Itens:</span>
+                  <span className="text-xl font-bold text-gray-800">{formatCurrency(calculateItemsTotal(newQuotation.items))}</span>
+                </div>
+                {newQuotation.discount && (
+                  <div className="flex justify-between items-center mb-2 text-red-600 font-medium">
+                    <span>Desconto:</span>
+                    <span>
+                      {newQuotation.discountType === 'percentage'
+                        ? `${newQuotation.discount}%`
+                        : formatCurrency(parseFloat(newQuotation.discount))}
+                    </span>
+                  </div>
+                )}
+                <div className="flex justify-between items-center pt-2 border-t border-gray-200">
+                  <span className="text-lg font-semibold text-gray-700">Valor Total:</span>
+                  <span className="text-2xl font-bold text-green-700">{formatCurrency(calculateTotalValue())}</span>
+                </div>
+              </div>
+              <div className="mt-6 text-right">
+                <button onClick={handleSaveQuotation} className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-md transition duration-300">Salvar Orçamento</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {/* Quotations List */}
+        {activePage === 'quotations' && (
+          <div className="space-y-6">
+            <h2 className="text-3xl font-bold text-green-800">Lista de Orçamentos</h2>
+            <div className="bg-white p-4 rounded-lg shadow-md">
+              <label className="block text-sm font-medium text-gray-700 mb-2">Filtrar por título</label>
+              <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Pesquisar por ID, cliente, vendedor, status, entrega ou forma de pagamento..." className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" />
+            </div>
+            <div className="bg-white rounded-lg shadow-md overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cliente</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vendedor</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Validade</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Valor Total</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {filteredQuotations.map(quotation => (
+                      <tr key={quotation.id} className="hover:bg-gray-50">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{quotation.id}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{quotation.clientData?.name || 'Não encontrado'}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{quotation.sellerData?.name || 'Não encontrado'}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{formatDate(quotation.createdAt)}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{formatDate(quotation.validity)}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">{formatCurrency(quotation.totalValue)}</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                          <button onClick={() => { setViewedQuotation(quotation); setActivePage('view-quotation'); }} className="text-blue-600 hover:text-blue-900 mr-3">Visualizar</button>
+                          <button
+                            onClick={() => {
+                              setEditingQuotationId(quotation.id);
+                              const { createdAt, clientData, sellerData, ...rest } = quotation;
+                              setNewQuotation({
+                                ...rest,
+                                idCard: quotation.idCard || '',
+                                clientId: quotation.clientData?.id?.toString() || '',
+                                sellerId: quotation.sellerData?.id?.toString() || ''
+                              });
+                              setActivePage('new-quotation');
+                            }}
+                            className="text-yellow-600 hover:text-yellow-900 mr-3"
+                          >
+                            Editar
+                          </button>
+                          <button onClick={() => handleDeleteQuotation(quotation.id)} className="text-red-600 hover:text-red-900 mr-3">Excluir</button>
+                          <button onClick={() => handlePrintQuotation(quotation)} className="text-green-600 hover:text-green-900 mr-3">Imprimir</button>
+                          <button onClick={() => generateExcel(quotation)} className="text-indigo-600 hover:text-indigo-900">Exportar Excel</button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+        {/* View Quotation */}
+        {activePage === 'view-quotation' && viewedQuotation && (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-3xl font-bold text-green-800">Visualizar Orçamento #{viewedQuotation.id}</h2>
+              <button onClick={() => setActivePage('quotations')} className="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-md transition duration-300">Voltar para Lista</button>
+            </div>
+            <div className="bg-white p-6 rounded-lg shadow-md">
+              {/* Cabeçalho da Empresa */}
+              <div className="text-center mb-6 p-4 bg-green-100 rounded-lg border border-green-300">
+                <h1 className="text-2xl font-bold text-green-800">FAVRETTO COMUNICAÇÃO VISUAL</h1>
+                <p className="text-gray-700 mt-1">
+                  CNPJ: 08.803.929/0001-60<br />
+                  Rua Martha Gembaroski Tuleski, 400 - Curitiba/PR - 81460-280<br />
+                  Telefone: (41) 3023-5679
+                </p>
+              </div>
+              {/* Informações do Cliente */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-700 mb-3">Informações do Cliente</h3>
+                  <div className="space-y-2">
+                    <p><span className="font-medium">Nome:</span> {viewedQuotation.clientData?.name || 'Não informado'}</p>
+                    {viewedQuotation.clientData?.document && <p><span className="font-medium">CNPJ/CPF:</span> {viewedQuotation.clientData.document}</p>}
+                    {viewedQuotation.clientData?.stateRegistration && <p><span className="font-medium">Inscrição Estadual:</span> {viewedQuotation.clientData.stateRegistration}</p>}
+                    {viewedQuotation.clientData?.phone && <p><span className="font-medium">Telefone:</span> {viewedQuotation.clientData.phone}</p>}
+                    {viewedQuotation.clientData?.email && <p><span className="font-medium">Email:</span> {viewedQuotation.clientData.email}</p>}
+                    {viewedQuotation.clientData?.address && <p><span className="font-medium">Endereço:</span> {viewedQuotation.clientData.address}</p>}
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-700 mb-3">Informações do Orçamento</h3>
+                  <div className="space-y-2">
+                    {viewedQuotation.idCard && <p><span className="font-medium">ID Card:</span> {viewedQuotation.idCard}</p>}
+                    <p><span className="font-medium">Vendedor:</span> {viewedQuotation.sellerData?.name || 'Não informado'}</p>
+                    <p><span className="font-medium">Status:</span> {viewedQuotation.status}</p>
+                    <p><span className="font-medium">Data de Emissão:</span> {formatDate(viewedQuotation.createdAt)}</p>
+                    <p><span className="font-medium">Validade:</span> {formatDate(viewedQuotation.validity)}</p>
+                  </div>
+                </div>
+              </div>
+              {/* Itens do Orçamento */}
+              <h3 className="text-xl font-semibold text-gray-700 mb-4">Itens do Orçamento</h3>
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Produto</th>
+                      <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quant.</th>
+                      <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Comp.</th>
+                      <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Alt.</th>
+                      <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cor</th>
+                      <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">% Imp.</th>
+                      <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Subtotal</th>
+                      <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">% Desc.</th>
+                      <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Preço Final</th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {viewedQuotation.items.map((item, index) => {
+                      const product = products.find(p => p.id === parseInt(item.productId));
+                      return (
+                        <tr key={index} className="hover:bg-gray-50">
+                          <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{product?.name || 'Não encontrado'}</td>
+                          <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.quantity}</td>
+                          <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.length}</td>
+                          <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.height}</td>
+                          <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.canvasColor}</td>
+                          <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.printPercentage}%</td>
+                          <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{formatCurrency(item.subtotal)}</td>
+                          <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.itemDiscount > 0 ? `${item.itemDiscount}%` : '-'}</td>
+                          <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900 font-medium">{formatCurrency(item.finalPrice)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              {/* Valor Total */}
+              <div className="mt-6 p-4 bg-green-50 rounded-lg text-right">
+                <div className="text-lg font-medium text-gray-700 mb-2">
+                  Valor Total dos Itens: {formatCurrency(calculateItemsTotal(viewedQuotation.items))}
+                </div>
+                {viewedQuotation.discount && (
+                  <div className="text-red-600 font-medium mb-2">
+                    Desconto: {viewedQuotation.discountType === 'percentage' ? `${viewedQuotation.discount}%` : formatCurrency(parseFloat(viewedQuotation.discount))}
+                  </div>
+                )}
+                <div className="text-2xl font-bold text-green-700">
+                  Valor Total: {formatCurrency(viewedQuotation.totalValue)}
+                </div>
+              </div>
+              {/* Informações no rodapé */}
+              <div className="mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-800">
+                  <div>
+                    <span className="font-medium">Forma de Pagamento:</span> {viewedQuotation.paymentMethod || 'Não informado'}
+                  </div>
+                  <div>
+                    <span className="font-medium">Local de Instalação:</span> {viewedQuotation.installationLocation || 'Não informado'}
+                  </div>
+                  <div>
+                    <span className="font-medium">Entrega:</span> {viewedQuotation.delivery || 'Não informado'}
+                  </div>
+                  <div className="md:col-span-2">
+                    <span className="font-medium">Observações:</span> {viewedQuotation.observations || 'Nenhuma observação'}
+                  </div>
+                </div>
+              </div>
+              {/* Botões de Ação */}
+              <div className="mt-6 flex justify-end space-x-3">
+                <button onClick={() => handlePrintQuotation(viewedQuotation)} className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-md transition duration-300">
+                  Imprimir
+                </button>
+                <button onClick={() => generateExcel(viewedQuotation)} className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-md transition duration-300">
+                  Exportar Excel
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+        {/* Modals */}
+        {showProductModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-lg p-6 w-full max-w-md">
+              <h3 className="text-xl font-bold mb-4">{editingProduct ? 'Editar Produto' : 'Novo Produto'}</h3>
+              <div className="space-y-4">
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">COD</label><input type="text" value={newProduct.cod} onChange={(e) => setNewProduct({...newProduct, cod: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Nome do Produto</label><input type="text" value={newProduct.name} onChange={(e) => setNewProduct({...newProduct, name: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Categoria</label><input type="text" value={newProduct.category} onChange={(e) => setNewProduct({...newProduct, category: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Unidade</label><input type="text" value={newProduct.unit} onChange={(e) => setNewProduct({...newProduct, unit: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Valor Unitário</label><input type="number" value={newProduct.price} onChange={(e) => setNewProduct({...newProduct, price: e.target.value})} step="0.01" className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+              </div>
+              <div className="mt-6 flex justify-end space-x-3">
+                <button onClick={() => setShowProductModal(false)} className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Cancelar</button>
+                <button onClick={editingProduct ? handleEditProduct : handleAddProduct} className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">{editingProduct ? 'Atualizar' : 'Adicionar'}</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {showClientModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-lg p-6 w-full max-w-md">
+              <h3 className="text-xl font-bold mb-4">{editingClient ? 'Editar Cliente' : 'Novo Cliente'}</h3>
+              <div className="space-y-4">
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Nome</label><input type="text" value={newClient.name} onChange={(e) => setNewClient({...newClient, name: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">CNPJ/CPF</label><input type="text" value={newClient.document} onChange={(e) => setNewClient({...newClient, document: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Inscrição Estadual</label><input type="text" value={newClient.stateRegistration} onChange={(e) => setNewClient({...newClient, stateRegistration: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" placeholder="Opcional" /></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Telefone</label><input type="text" value={newClient.phone} onChange={(e) => setNewClient({...newClient, phone: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Email</label><input type="email" value={newClient.email} onChange={(e) => setNewClient({...newClient, email: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Endereço</label><input type="text" value={newClient.address} onChange={(e) => setNewClient({...newClient, address: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+              </div>
+              <div className="mt-6 flex justify-end space-x-3">
+                <button onClick={() => setShowClientModal(false)} className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Cancelar</button>
+                <button onClick={editingClient ? handleEditClient : handleAddClient} className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">{editingClient ? 'Atualizar' : 'Adicionar'}</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {showSellerModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-lg p-6 w-full max-w-md">
+              <h3 className="text-xl font-bold mb-4">{editingSeller ? 'Editar Vendedor' : 'Novo Vendedor'}</h3>
+              <div className="space-y-4">
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Nome</label><input type="text" value={newSeller.name} onChange={(e) => setNewSeller({...newSeller, name: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Telefone</label><input type="text" value={newSeller.phone} onChange={(e) => setNewSeller({...newSeller, phone: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Email</label><input type="email" value={newSeller.email} onChange={(e) => setNewSeller({...newSeller, email: e.target.value})} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+              </div>
+              <div className="mt-6 flex justify-end space-x-3">
+                <button onClick={() => setShowSellerModal(false)} className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Cancelar</button>
+                <button onClick={editingSeller ? handleEditSeller : handleAddSeller} className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">{editingSeller ? 'Atualizar' : 'Adicionar'}</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {showColorModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-lg p-6 w-full max-w-md">
+              <h3 className="text-xl font-bold mb-4">Nova Cor da Lona</h3>
+              <div className="space-y-4">
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Cor</label><input type="text" value={tempColor} onChange={(e) => setTempColor(e.target.value)} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+              </div>
+              <div className="mt-6 flex justify-end space-x-3">
+                <button onClick={() => setShowColorModal(false)} className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Cancelar</button>
+                <button onClick={handleAddColor} className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">Adicionar</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {showStatusModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-lg p-6 w-full max-w-md">
+              <h3 className="text-xl font-bold mb-4">Novo Status</h3>
+              <div className="space-y-4">
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Status</label><input type="text" value={tempStatus} onChange={(e) => setTempStatus(e.target.value)} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+              </div>
+              <div className="mt-6 flex justify-end space-x-3">
+                <button onClick={() => setShowStatusModal(false)} className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Cancelar</button>
+                <button onClick={handleAddStatus} className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">Adicionar</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {showLocationModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-lg p-6 w-full max-w-md">
+              <h3 className="text-xl font-bold mb-4">Novo Local de Instalação</h3>
+              <div className="space-y-4">
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Local</label><input type="text" value={tempLocation} onChange={(e) => setTempLocation(e.target.value)} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+              </div>
+              <div className="mt-6 flex justify-end space-x-3">
+                <button onClick={() => setShowLocationModal(false)} className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Cancelar</button>
+                <button onClick={handleAddLocation} className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">Adicionar</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {showPaymentMethodModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-lg p-6 w-full max-w-md">
+              <h3 className="text-xl font-bold mb-4">Nova Forma de Pagamento</h3>
+              <div className="space-y-4">
+                <div><label className="block text-sm font-medium text-gray-700 mb-1">Forma de Pagamento</label><input type="text" value={tempPaymentMethod} onChange={(e) => setTempPaymentMethod(e.target.value)} className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500" /></div>
+              </div>
+              <div className="mt-6 flex justify-end space-x-3">
+                <button onClick={() => setShowPaymentMethodModal(false)} className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Cancelar</button>
+                <button onClick={handleAddPaymentMethod} className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">Adicionar</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {showDeliveryModal && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-lg p-6 w-full max-w-md">
+              <h3 className="text-xl font-bold mb-4">
+                {tempDeliveryOption ? 'Editar Opção de Entrega' : 'Nova Opção de Entrega'}
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Opção de Entrega</label>
+                  <input
+                    type="text"
+                    value={tempDeliveryOption}
+                    onChange={(e) => setTempDeliveryOption(e.target.value)}
+                    className="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500"
+                    placeholder="Ex: Entrega Expressa"
+                  />
+                </div>
+              </div>
+              <div className="mt-6 flex justify-end space-x-3">
+                <button
+                  onClick={() => setShowDeliveryModal(false)}
+                  className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
+                >
+                  Cancelar
+                </button>
+                <button
+                  onClick={handleAddDeliveryOption}
+                  className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700"
+                >
+                  {tempDeliveryOption ? 'Atualizar' : 'Adicionar'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+};
+
+export default App;
